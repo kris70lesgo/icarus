@@ -172,8 +172,7 @@ function saveConfig(config, prefs, storage, env = process.env) {
   const { provider: id, model, key, remove } = prefs;
   if (!Object.hasOwn(defaults, id)) throw Error("Unknown connection.");
   if (!validModel(id, model)) throw Error("Choose a model first.");
-  if (id === "nexus" && model !== "auto")
-    throw Error("Nexus uses Nexus Auto.");
+  if (id === "nexus" && model !== "auto") throw Error("Nexus uses Nexus Auto.");
   if (id === "ollama" && !localModel(model))
     throw Error("Use a locally installed model.");
   if (liveModels[id] && !liveModels[id].includes(model))
