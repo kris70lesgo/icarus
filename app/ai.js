@@ -138,6 +138,19 @@ const services = [
       },
     ],
   },
+  {
+    name: "Nexus",
+    key: /^fw_/,
+    keyPage: "nexus",
+    models: [
+      {
+        connection: "nexus",
+        id: "auto",
+        name: "Nexus Auto",
+        detail: "Nexus chooses a Fireworks model for each request.",
+      },
+    ],
+  },
 ];
 // Services whose whole catalogue can be browsed one level down.
 const browsable = ["openrouter", "vercel", "deepseek", "trustedrouter"];

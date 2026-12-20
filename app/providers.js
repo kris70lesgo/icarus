@@ -27,6 +27,7 @@ const names = {
   custom: "OpenAI-compatible API",
   openrouter: "OpenRouter",
   trustedrouter: "TrustedRouter",
+  nexus: "Nexus",
   routerlive: "OpenRouter",
   gemini: "Google",
 };
@@ -40,6 +41,7 @@ const slots = {
   custom: "customSecret",
   openrouter: "routerSecret",
   trustedrouter: "trustedRouterSecret",
+  nexus: "nexusSecret",
   routerlive: "routerSecret",
   gemini: "geminiSecret",
 };
@@ -52,6 +54,7 @@ const variables = {
   custom: "OPENSKY_CUSTOM_API_KEY",
   openrouter: "OPENROUTER_API_KEY",
   trustedrouter: "TRUSTEDROUTER_API_KEY",
+  nexus: "FIREWORKS_NEXUS_API_KEY",
   routerlive: "OPENROUTER_API_KEY",
   gemini: "GEMINI_API_KEY",
 };
@@ -83,6 +86,7 @@ const defaults = {
   custom: "",
   openrouter: "openai/gpt-6.1-terra",
   trustedrouter: "anthropic/claude-haiku-5.5",
+  nexus: "auto",
   gemini: liveModels.gemini[0],
   routerlive: liveModels.routerlive[0],
   here: "qwen3-vl-2b",
@@ -101,6 +105,7 @@ function availableKey(config, env = process.env) {
     "vercel",
     "deepseek",
     "trustedrouter",
+    "nexus",
   ].find((id) => env[variables[id]] || config[slots[id]]);
 }
 function modelSettings(config, env = process.env) {
@@ -167,6 +172,8 @@ function saveConfig(config, prefs, storage, env = process.env) {
   const { provider: id, model, key, remove } = prefs;
   if (!Object.hasOwn(defaults, id)) throw Error("Unknown connection.");
   if (!validModel(id, model)) throw Error("Choose a model first.");
+  if (id === "nexus" && model !== "auto")
+    throw Error("Nexus uses Nexus Auto.");
   if (id === "ollama" && !localModel(model))
     throw Error("Use a locally installed model.");
   if (liveModels[id] && !liveModels[id].includes(model))
@@ -231,6 +238,8 @@ function saveConfig(config, prefs, storage, env = process.env) {
         throw Error("Choose Vercel AI Gateway for this key.");
       if (id === "vercel" && /^(sk-|AIza|AQ\.|vcp_)/.test(key))
         throw Error("Use a Vercel AI Gateway API key.");
+      if (id === "nexus" && !key.startsWith("fw_"))
+        throw Error("Use a Nexus API key beginning with fw_.");
       if (
         ["openai", "api", "deepseek", "trustedrouter"].includes(id) &&
         key.startsWith("sk-or-")

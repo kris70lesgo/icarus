@@ -13,9 +13,11 @@
 
 The starting point is Opensky commit `4c1b65e`, MIT licensed. Its desktop control, interface, provider integrations and existing workflow engine are credited to Saad Kamal and contributors. The local work adds one utterance listening, changes to review preferences, and local Whisper model selection. Icarus adds workflow preview and source setup for the optional small speech model. Describe the actual work and dates accurately when submitting.
 
-## Nexus work pending
+## Nexus integration and evidence
 
-Connect the coding agent using the [Nexus quickstart](https://docs.fireworks.ai/nexus/quickstart). Select the registered model category. Use Nexus for a substantive Icarus task, such as improving workflow preview or handling ambiguous workflow targets. Record the actual task, changes, coding agent and model option. Existing work in this checkout was prepared before Nexus access was provided.
+Icarus can connect to Nexus Auto from Settings using a Nexus API key. Create the key at <https://nexus.fireworks.ai/settings/api-keys>. The key is encrypted by the operating system key store when entered in Settings, and requests use the Fireworks OpenAI-compatible endpoint with the `auto` model. Alternatively, set `FIREWORKS_NEXUS_API_KEY` in the private `.env` file. The key stays out of the repository.
+
+Connect the coding agent using the [Nexus quickstart](https://docs.fireworks.ai/nexus/quickstart). Use Nexus Auto for a substantive Icarus task, such as improving workflow preview or handling ambiguous workflow targets. Record the actual task, changes, coding agent and model option. Existing work in this checkout predates Nexus integration. Record Nexus usage only after a real request and code change.
 
 ## Demo outline
 

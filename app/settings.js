@@ -326,7 +326,7 @@ const pages = {
       ),
       opens(
         tr("API key"),
-        tr("OpenAI, Google, OpenRouter, Vercel and more"),
+        tr("Nexus, OpenAI, Google, OpenRouter, Vercel and more"),
         setup("key"),
       ),
       opens(

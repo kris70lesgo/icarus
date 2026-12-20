@@ -21,7 +21,7 @@ cp .env.example .env
 npm run start:local
 ```
 
-Add your own `DEEPSEEK_API_KEY` to the private `.env` file if you want DeepSeek. The app also supports choosing a provider in Settings. Never commit your key. For the optional larger multilingual speech model, run `npm run voice:small` and set `OPENSKY_WHISPER_MODEL=ggml-small-q5_1.bin` in `.env`. The default base model is faster. Linux has a different desktop integration and does not include the packaged speech server.
+Add your own `DEEPSEEK_API_KEY` to the private `.env` file if you want DeepSeek. To connect Nexus Auto, create a Nexus API key at <https://nexus.fireworks.ai/settings/api-keys>, then choose Nexus in Icarus Settings and enter the key. Icarus sends requests to Nexus Auto at Fireworks and stores a key entered in Settings using the operating system key store. You may also set `FIREWORKS_NEXUS_API_KEY` in the private `.env` file. Nexus currently uses the `auto` model route. Never commit keys. For the optional larger multilingual speech model, run `npm run voice:small` and set `OPENSKY_WHISPER_MODEL=ggml-small-q5_1.bin` in `.env`. The default base model is faster. Linux has a different desktop integration and does not include the packaged speech server.
 
 ## Workflow example
 
